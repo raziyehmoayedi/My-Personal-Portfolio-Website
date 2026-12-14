@@ -1,0 +1,49 @@
+﻿Raziyeh Moayedi
+Frontend Developer | React Developer | Developing Full-Stack Skills
+Email: raziyehmoayedi@yahoo.com    ·    Phone: +98 933 787 8369
+LinkedIn: linkedin.com/in/raziyeh-moayedi    ·    GitHub: github.com/raziyehmoayedi
+Location: Qazvin, Iran
+Professional Summary
+Frontend Developer with 7 years of Work experience, including 3 years of specialized software development and 4 years of experience in networking, banking, and human resources. Specialized in building web applications, enterprise dashboards, and service-oriented systems with React and TypeScript. Proficient in REST API integration, state management, MVC architecture, Micro Frontend implementation, testing, debugging and bug fixing, and responsive design.
+Currently expanding into Full-Stack Development, with a focus on backend development, RESTful API design, databases, and Laravel, as well as product development from requirements analysis to delivery. Strong independent decision-making, problem-solving, and ownership.
+Work Experience
+Inoko Holding – Paresh Co
+May 2025 – Present – [link: https://inoko.ir]
+React Developer  ·  Qazvin, Iran
+Iran Health Insurance / Mellat Bank Insurance / Sepah Bank Insurance Citizen Portal: Designed and developed the entire frontend from scratch with React, using a Mobile-First approach, MVC coding principles, and an Android APK build.
+SunAgger: Designed and developed a Postman-like tool for API documentation and invocation, with support for Desktop, Mobile, Tablet, and Smart TV.
+Novin Electronic Prescription System: Contributed to frontend development, bug fixing, and performance improvements for one of Iran’s largest national healthcare projects.
+Biman Enterprise Systems: Contributed to frontend development for enterprise applications covering accounting, taxation, payroll, and insurance management.
+Additional projects: Contributed to the development of 16 other projects across various domains.
+Ozone Co (Qazvin Science and Technology Park)
+May 2024 – Mar 2025
+Junior Front-End Developer (React)  ·  Qazvin, Iran
+farm.rahbaan.ir: Developed the user interface with Mantra UI, React, and TypeScript.
+Implemented maps using Leaflet and ParsiMap.
+Built responsive styling with Tailwind CSS, redesigned the UI, and rewrote legacy code with React.
+Alborz Ceramic Co.
+Dec 2021 – Dec 2023
+Human Resources Specialist  ·  Qazvin, Iran
+Worked with HR systems and reporting, coordinated organizational processes, and strengthened communication, documentation, and problem-solving.
+Shaghayegh Software Engineering Co. (Bank Mellat support)
+Sep 2019 – Nov 2021
+IT Help Desk & Customer Support  ·  Tehran, Iran
+Troubleshot computer systems, installed business applications, supported meetings, and resolved network issues (Help Desk).
+Handled customer calls, documentation, and follow-through in the Mellat contact center (~2 years).
+Technical Skills
+Core Frontend: React 18/19, TypeScript, JavaScript, HTML5, CSS3
+State & Data: Redux Toolkit, RTK Query, Zustand, Context API, REST API Integration, WebSocket
+Architecture & UI: MVC, Micro Frontend, Responsive / Mobile-First, Tailwind CSS, Material UI (MUI), Mantra UI, SASS, Leaflet, ParsiMap
+Collaboration: Git, GitLab
+Currently Learning — Backend: PHP, Laravel, MySQL, Database Design, RESTful API Development, Authentication & Authorization, API Security, Deployment, CI/CD, GitHub Actions, PWA
+AI-Assisted Development: Cursor, GitHub Copilot, Claude, Prompt & Context Engineering, AI-Assisted Code Review, AI-First
+Education
+M.Sc. in Computer Engineering — Computer Networks  ·  Islamic Azad University of Qazvin
+B.Sc. in Computer Engineering — Information Technology (IT)  ·  Islamic Azad University of Qazvin
+Skills Development
+Full-Stack Inception Program  ·  Seven Learn  ·  2026 – Present
+Currently enrolled. Covers backend development with PHP and Laravel, MySQL and relational databases, RESTful APIs, authentication and authorization, backend security, deployment, CI/CD, GitHub Actions, and PWA with an AI-First approach.
+Digital Product Management  ·  Bozhan Institute  ·  2026 – Present
+Currently enrolled. Covers product management fundamentals and strategy, Product Discovery and Development, data analysis and problem solving, UX design, project and stakeholder management, Agile and Scrum, KPI and OKR analysis, technical software development knowledge, SQL, applied AI, and tools including Jira, Figma, and Google Analytics.
+Languages
+Persian: Native    ·    English: Intermediate

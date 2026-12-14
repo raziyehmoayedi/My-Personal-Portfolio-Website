@@ -1,0 +1,13 @@
+node_modules
+dist
+.DS_Store
+*.log
+.env
+.env.*
+.vscode
+.idea
+_prompt_extract.txt
+output/resume/~$*
+output/resume/~*
+output/resume/recovered_word_temps
+output/resume/backup_before_redesign_*
