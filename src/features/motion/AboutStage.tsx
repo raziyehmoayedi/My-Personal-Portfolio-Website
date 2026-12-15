@@ -48,10 +48,23 @@ export function AboutStage() {
         <img src="/images/decor/lego.png" alt="" />
       </div>
       <div className="decor d-br">
-        <img src="/images/decor/group.png" alt="" />
+        <img src="/images/character/renders/06-creative.webp" alt="" style={{ borderRadius: 24 }} />
       </div>
       <FadeIn y={40}>
         <h2 className="grad-text">{copy.aboutTitle[lang]}</h2>
+      </FadeIn>
+      <FadeIn y={20}>
+        <img
+          src="/images/character/renders/10-portrait.webp"
+          alt=""
+          style={{
+            width: "min(280px, 55vw)",
+            margin: "28px auto 0",
+            display: "block",
+            borderRadius: 28,
+            border: "2px solid rgba(215,226,234,0.25)",
+          }}
+        />
       </FadeIn>
       <p className="about-copy" ref={box}>
         {text.split("").map((ch, i) => (

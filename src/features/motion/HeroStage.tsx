@@ -5,6 +5,7 @@ import { FadeIn } from "./FadeIn";
 
 const links = [
   ["about", "about"],
+  ["character", "characterTitle"],
   ["experience", "experience"],
   ["projects", "projects"],
   ["contact", "contact"],
@@ -47,7 +48,7 @@ export function HeroStage() {
         <nav className="jack-nav">
           {links.map(([id, key]) => (
             <a key={id} href={`#${id}`}>
-              {copy.nav[key][lang]}
+              {key === "characterTitle" ? copy.characterTitle[lang] : copy.nav[key][lang]}
             </a>
           ))}
           <button type="button" onClick={() => setLang(lang === "en" ? "fa" : "en")}>
@@ -76,7 +77,7 @@ export function HeroStage() {
       <div className="jack-portrait" ref={wrap}>
         <FadeIn y={30} delay={600}>
           <div ref={inner} style={{ transformStyle: "preserve-3d" }}>
-            <img src="/images/portraits/razi-cutout.png" alt={profile.name[lang]} />
+            <img src="/images/character/renders/10-portrait.webp" alt={profile.name[lang]} />
           </div>
         </FadeIn>
       </div>

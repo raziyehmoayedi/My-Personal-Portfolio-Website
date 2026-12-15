@@ -83,6 +83,7 @@ export const copy = {
   contactMe: { en: "Contact me", fa: "ارتباط با من" },
   servicesTitle: { en: "Focus", fa: "تمرکز" },
   projectsTitle: { en: "Project", fa: "پروژه" },
+  characterTitle: { en: "Character", fa: "کاراکتر" },
 };
 
 export const services = [

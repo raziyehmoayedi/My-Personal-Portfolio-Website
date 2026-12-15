@@ -1,13 +1,16 @@
 import { useEffect, useRef } from "react";
+import { characterScenes } from "../../content/character";
 import { projects } from "../../content/site";
 
 export function Marquee() {
   const r1 = useRef<HTMLDivElement>(null);
   const r2 = useRef<HTMLDivElement>(null);
   const section = useRef<HTMLElement>(null);
-  const imgs = projects.filter((p) => p.image).map((p) => p.image);
-  const row1 = [...imgs, ...imgs, ...imgs, ...imgs];
-  const row2 = [...imgs.slice().reverse(), ...imgs, ...imgs, ...imgs];
+  const projectImgs = projects.filter((p) => p.image).map((p) => p.image);
+  const characterImgs = characterScenes.map((s) => s.image);
+  const imgs = [...characterImgs, ...projectImgs];
+  const row1 = [...imgs, ...imgs, ...imgs];
+  const row2 = [...imgs.slice().reverse(), ...imgs, ...imgs];
 
   useEffect(() => {
     const onScroll = () => {

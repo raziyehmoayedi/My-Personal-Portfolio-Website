@@ -2,6 +2,7 @@ import { LanguageProvider } from "../i18n/LanguageProvider";
 import { copy, profile } from "../content/site";
 import { useLang } from "../i18n/LanguageProvider";
 import { AboutStage } from "../features/motion/AboutStage";
+import { CharacterStage } from "../features/motion/CharacterStage";
 import { ContactStage } from "../features/motion/ContactStage";
 import { HeroStage } from "../features/motion/HeroStage";
 import { Marquee } from "../features/motion/Marquee";
@@ -15,6 +16,7 @@ function Shell() {
       <HeroStage />
       <Marquee />
       <AboutStage />
+      <CharacterStage />
       <ServicesStage />
       <ProjectsStage />
       <ContactStage />
