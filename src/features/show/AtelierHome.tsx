@@ -2,8 +2,9 @@ import { useEffect, useRef, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { motion, useScroll, useTransform, type MotionValue } from "motion/react";
 import { publicProjects } from "../../content/projects";
-import { profile, services } from "../../content/site";
+import { services } from "../../content/site";
 import { useLang } from "../../i18n/LanguageProvider";
+import { FogHero } from "./FogHero";
 import "./atelier.css";
 
 const shots = publicProjects.filter((item) => item.device !== "thumb" && item.images[0]);
@@ -26,36 +27,7 @@ export function AtelierHome() {
 
   return (
     <div className="atelier">
-      <section className="fog-hero">
-        <img className="fog-photo" src="/images/character/renders/08-coffee-coding.webp" alt="" />
-        <div className="fog-wash" />
-        <div className="fog-copy">
-          <p className="eye">{fa ? "توسعه‌دهنده وب و" : "Web developer &"}</p>
-          <h1>
-            {fa ? (
-              <>
-                سازنده محصول
-                <span> دیجیتال</span>
-              </>
-            ) : (
-              <>
-                Digital Product
-                <span> Builder</span>
-              </>
-            )}
-          </h1>
-          <p className="lockup">{fa ? "Web Developer & Digital Product Builder" : "توسعه‌دهنده وب و سازنده محصولات دیجیتال"}</p>
-          <p className="lead">{profile.heroSentence[lang]}</p>
-          <div className="hero-actions">
-            <Link className="btn solid" to="/projects">
-              {fa ? "پروژه‌ها را ببین" : "Explore my projects"}
-            </Link>
-            <Link className="btn ghost" to="/about">
-              {fa ? "درباره من" : "About me"}
-            </Link>
-          </div>
-        </div>
-      </section>
+      <FogHero />
 
       <ScrollMarquee shots={marquee} label={fa ? "نمای کارها" : "Selected visuals"} />
 
@@ -136,7 +108,7 @@ function ScrollMarquee({ shots, label }: { shots: string[]; label: string }) {
   const first = [...shots.slice(0, 6), ...shots.slice(0, 6), ...shots.slice(0, 6)];
   const second = [...shots.slice(3), ...shots.slice(3), ...shots.slice(3)];
   return (
-    <section className="jack-mq" ref={ref} aria-label={label}>
+    <section className="jack-mq" id="selected-work" ref={ref} aria-label={label}>
       <div ref={rowA}>
         {first.map((src, i) => (
           <img key={`a${i}`} src={src} alt="" loading="lazy" />

@@ -1,35 +1,17 @@
-import { useEffect, useState, type ReactNode } from "react";
-import { NavLink, useLocation } from "react-router-dom";
+import type { ReactNode } from "react";
+import { NavLink } from "react-router-dom";
 import { profile } from "../../content/site";
 import { useLang } from "../../i18n/LanguageProvider";
+import { useGlassLighting } from "../../theme/glass.biz";
+import { ThemeToggle } from "../../theme/ThemeToggle.view";
+import { useSiteChrome } from "./shell.biz";
+import { NAV_LINKS } from "./shell.model";
 import "./Navbar.css";
-
-const links = [
-  { to: "/", en: "Home", fa: "خانه", end: true },
-  { to: "/projects", en: "Projects", fa: "پروژه‌ها", end: false },
-  { to: "/about", en: "About", fa: "درباره", end: false },
-  { to: "/contact", en: "Contact", fa: "ارتباط", end: false },
-] as const;
-
-export function usePageMeta(title: string, description: string) {
-  useEffect(() => {
-    document.title = title;
-    document.querySelector('meta[name="description"]')?.setAttribute("content", description);
-  }, [title, description]);
-}
 
 export function SiteFrame({ children }: { children: ReactNode }) {
   const { lang, setLang } = useLang();
-  const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const location = useLocation();
-  useEffect(() => setOpen(false), [location.pathname]);
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  const { open, setOpen, scrolled } = useSiteChrome();
+  useGlassLighting();
 
   return (
     <div className="site">
@@ -41,7 +23,7 @@ export function SiteFrame({ children }: { children: ReactNode }) {
             </span>
           </NavLink>
           <div className="signature-links">
-            {links.map((link) => (
+            {NAV_LINKS.map((link) => (
               <NavLink key={link.to} to={link.to} end={link.end} className={({ isActive }) => `signature-link${isActive ? " active" : ""}`}>
                 {lang === "fa" ? link.fa : link.en}
                 <span className="signature-link__indicator" />
@@ -49,6 +31,7 @@ export function SiteFrame({ children }: { children: ReactNode }) {
             ))}
           </div>
           <div className="signature-actions">
+            <ThemeToggle />
             <div className="signature-language">
               <button type="button" className={lang === "fa" ? "on" : ""} onClick={() => setLang("fa")}>
                 FA
@@ -65,7 +48,7 @@ export function SiteFrame({ children }: { children: ReactNode }) {
         </nav>
         <div className={open ? "signature-mobile is-open" : "signature-mobile"}>
           <div className="signature-mobile__inner">
-            {links.map((link) => (
+            {NAV_LINKS.map((link) => (
               <NavLink key={link.to} to={link.to} end={link.end} className={({ isActive }) => (isActive ? "active" : "")}>
                 {lang === "fa" ? link.fa : link.en}
               </NavLink>

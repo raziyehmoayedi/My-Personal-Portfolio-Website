@@ -1,5 +1,6 @@
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { LanguageProvider } from "../i18n/LanguageProvider";
+import { ThemeProvider } from "../theme/ThemeProvider.view";
 import { AboutPage } from "../pages/AboutPage";
 import { ContactPage } from "../pages/ContactPage";
 import { HomePage } from "../pages/HomePage";
@@ -7,6 +8,7 @@ import { ProjectDetailPage, ProjectsPage } from "../pages/WorkPages";
 
 export default function App() {
   return (
+    <ThemeProvider>
     <LanguageProvider>
       <BrowserRouter>
         <Routes>
@@ -18,5 +20,6 @@ export default function App() {
         </Routes>
       </BrowserRouter>
     </LanguageProvider>
+    </ThemeProvider>
   );
 }

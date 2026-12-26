@@ -1,11 +1,11 @@
 .atelier {
-  background: #091426;
-  color: #F4F1ED;
+  background: var(--bg);
+  color: var(--fg);
   overflow-x: clip;
 }
 .eye {
   margin: 0 0 8px;
-  color: #F05265;
+  color: var(--accent-soft);
   font-size: 0.78rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -15,12 +15,14 @@ html[dir="rtl"] .eye {
   text-transform: none;
 }
 .fog-hero {
+  --px: 0;
+  --py: 0;
   position: relative;
-  min-height: calc(100svh - 112px);
+  min-height: 100svh;
   display: flex;
   align-items: flex-end;
   overflow: hidden;
-  background: #091426;
+  background: var(--hero-bg);
 }
 .fog-photo {
   position: absolute;
@@ -28,33 +30,163 @@ html[dir="rtl"] .eye {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 68% center;
+  object-position: 64% 16%;
   border: 0;
   border-radius: 0;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 18%, #000 78%, transparent 100%);
-  mask-image: linear-gradient(90deg, transparent 0%, #000 18%, #000 78%, transparent 100%);
+  transform: translate3d(calc(var(--px) * -14px), calc(var(--py) * -10px), 0);
+  animation: fog-reveal 1.15s ease both;
+}
+@keyframes fog-reveal {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.fog-grid,
+.fog-light,
+.fog-sparks {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.fog-grid {
+  background-image:
+    linear-gradient(rgba(244, 241, 237, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(244, 241, 237, 0.045) 1px, transparent 1px);
+  background-size: 84px 84px;
+  mask-image: radial-gradient(ellipse at 18% 72%, #000 0%, transparent 46%);
+  opacity: 0.7;
+}
+.fog-light {
+  background: radial-gradient(420px 260px at 22% 70%, rgba(197, 45, 70, 0.18), transparent 70%);
+  transform: translate3d(calc(var(--px) * 24px), calc(var(--py) * 16px), 0);
+  mix-blend-mode: screen;
+}
+.fog-sparks i {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #F4F1ED;
+  opacity: 0.35;
+  animation: fog-float 9s ease-in-out infinite;
+}
+.fog-sparks i:nth-child(1) { top: 18%; left: 12%; }
+.fog-sparks i:nth-child(2) { top: 30%; left: 22%; animation-delay: -2s; background: #F05265; }
+.fog-sparks i:nth-child(3) { top: 62%; left: 8%; animation-delay: -4s; }
+.fog-sparks i:nth-child(4) { top: 74%; left: 28%; animation-delay: -1s; }
+.fog-sparks i:nth-child(5) { top: 22%; left: 36%; animation-delay: -6s; background: #C52D46; }
+.fog-sparks i:nth-child(6) { top: 48%; left: 16%; animation-delay: -3s; }
+@keyframes fog-float {
+  50% { transform: translate3d(0, -14px, 0); opacity: 0.7; }
+}
+.fog-notes {
+  position: absolute;
+  z-index: 2;
+  inset-inline-end: 3vw;
+  top: 36%;
+  display: grid;
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: rgba(244, 241, 237, 0.72);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.fog-notes li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.fog-notes li::before {
+  content: "";
+  width: 18px;
+  height: 1px;
+  background: #C52D46;
+}
+.fog-scroll {
+  position: absolute;
+  z-index: 3;
+  bottom: 18px;
+  left: 50%;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  width: 28px;
+  margin-left: -14px;
+  color: var(--hero-fg);
+  font-size: 0.65rem;
+  letter-spacing: 0.16em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+.fog-scroll span {
+  width: 1px;
+  height: 42px;
+  background: linear-gradient(#C52D46, transparent);
+  animation: fog-drop 1.8s ease-in-out infinite;
+}
+@keyframes fog-drop {
+  0% { transform: scaleY(0.4); transform-origin: top; opacity: 0.4; }
+  50% { transform: scaleY(1); opacity: 1; }
+  100% { transform: scaleY(0.4); transform-origin: bottom; opacity: 0.3; }
 }
 html[dir="rtl"] .fog-photo {
-  object-position: 32% center;
-  -webkit-mask-image: linear-gradient(270deg, transparent 0%, #000 18%, #000 78%, transparent 100%);
-  mask-image: linear-gradient(270deg, transparent 0%, #000 18%, #000 78%, transparent 100%);
+  object-position: 36% 16%;
+}
+html[dir="rtl"] .fog-grid {
+  mask-image: radial-gradient(ellipse at 82% 72%, #000 0%, transparent 46%);
+}
+html[dir="rtl"] .fog-light {
+  background: radial-gradient(420px 260px at 78% 70%, rgba(197, 45, 70, 0.2), transparent 70%);
+}
+html[data-theme="light"] .fog-wash {
+  background:
+    linear-gradient(180deg, rgba(255, 252, 248, 0.55), transparent 13%),
+    linear-gradient(0deg, rgba(255, 252, 248, 0.4), transparent 12%),
+    linear-gradient(180deg, rgba(247, 243, 238, 0.08), transparent 14%, rgba(247, 243, 238, 0.82) 58%, #F7F3EE),
+    radial-gradient(ellipse at 18% 80%, rgba(247, 243, 238, 0.96) 0%, rgba(247, 243, 238, 0.66) 44%, transparent 72%);
+}
+html[data-theme="light"][dir="rtl"] .fog-wash {
+  background:
+    linear-gradient(180deg, rgba(247, 243, 238, 0.08), transparent 14%, rgba(247, 243, 238, 0.82) 58%, #F7F3EE),
+    radial-gradient(ellipse at 82% 80%, rgba(247, 243, 238, 0.96) 0%, rgba(247, 243, 238, 0.66) 44%, transparent 72%);
+}
+html[data-theme="light"] .fog-notes {
+  color: var(--hero-fg);
+}
+html[data-theme="light"] .fog-grid {
+  background-image:
+    linear-gradient(rgba(9, 20, 38, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(9, 20, 38, 0.06) 1px, transparent 1px);
+}
+html[dir="rtl"] .fog-notes,
+html[dir="rtl"] .fog-scroll {
+  letter-spacing: 0;
+  text-transform: none;
+  font-family: Vazirmatn, sans-serif;
 }
 .fog-wash {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(180deg, rgba(9, 20, 38, 0.2), transparent 18%, transparent 55%, #091426),
+    linear-gradient(180deg, rgba(244, 241, 237, 0.2), transparent 12%),
+    linear-gradient(0deg, rgba(244, 241, 237, 0.14), transparent 14%),
+    linear-gradient(180deg, rgba(9, 20, 38, 0.42), transparent 18%, transparent 62%, #091426),
     radial-gradient(ellipse at 18% 70%, rgba(9, 20, 38, 0.88) 0%, rgba(9, 20, 38, 0.55) 36%, transparent 68%);
   pointer-events: none;
 }
 html[dir="rtl"] .fog-wash {
   background:
-    linear-gradient(180deg, rgba(9, 20, 38, 0.2), transparent 18%, transparent 55%, #091426),
+    linear-gradient(180deg, rgba(244, 241, 237, 0.2), transparent 12%),
+    linear-gradient(0deg, rgba(244, 241, 237, 0.14), transparent 14%),
+    linear-gradient(180deg, rgba(9, 20, 38, 0.42), transparent 18%, transparent 62%, #091426),
     radial-gradient(ellipse at 82% 70%, rgba(9, 20, 38, 0.9) 0%, rgba(9, 20, 38, 0.5) 38%, transparent 70%);
 }
 .fog-copy {
   position: relative;
   z-index: 2;
+  color: var(--hero-fg);
   width: min(640px, calc(100% - 48px));
   margin: 0 6vw 8vh;
   padding: 28px 8px 8px;
@@ -84,15 +216,18 @@ html[dir="rtl"] .fog-copy h1 {
   max-width: 12em;
   font-size: clamp(2.4rem, 5vw, 4.2rem);
 }
-.fog-copy h1 span {
+.fog-copy h1 .fog-word {
+  display: inline;
+}
+.fog-copy h1 .fog-accent {
   display: block;
-  color: #C52D46;
+  color: var(--accent);
   font-style: italic;
 }
-html[dir="rtl"] .fog-copy h1 span { font-style: normal; }
-.lockup { margin: 14px 0 0; color: #F4F1ED; }
+html[dir="rtl"] .fog-copy h1 .fog-accent { font-style: normal; }
+.lockup { margin: 14px 0 0; color: var(--hero-fg); }
 html[dir="rtl"] .lockup { font-family: Manrope, sans-serif; }
-.lead { max-width: 34rem; margin: 12px 0 0; color: rgba(244, 241, 237, 0.86); line-height: 1.6; }
+.lead { max-width: 34rem; margin: 12px 0 0; color: var(--hero-fg-soft); line-height: 1.6; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
 .btn {
   display: inline-flex;
@@ -101,16 +236,28 @@ html[dir="rtl"] .lockup { font-family: Manrope, sans-serif; }
   padding: 12px 18px;
   text-decoration: none;
   font-weight: 600;
+  transition: transform 0.35s ease, background 0.35s ease;
 }
-.btn.solid { background: #C52D46; color: #F4F1ED; }
-.btn.solid:hover { background: #F05265; }
-.btn.ghost { color: #F4F1ED; border: 1px solid rgba(244, 241, 237, 0.45); }
+.btn:hover { transform: translateY(-2px); }
+.btn.solid {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.24), transparent 42%), var(--accent);
+  color: var(--on-accent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 10px 24px rgba(197, 45, 70, 0.28);
+}
+.btn.solid:hover { background: linear-gradient(180deg, rgba(255, 255, 255, 0.28), transparent 42%), var(--coral); }
+.btn.ghost {
+  color: var(--hero-fg);
+  border: 1px solid var(--glass-line);
+  background: var(--glass-bg);
+  box-shadow: var(--glass-inset);
+  backdrop-filter: blur(12px);
+}
 .jack-mq {
   display: grid;
   gap: 12px;
   overflow: hidden;
   padding: 72px 0 28px;
-  background: #091426;
+  background: var(--bg);
 }
 .jack-mq > div {
   display: flex;
@@ -140,13 +287,13 @@ html[dir="rtl"] .lockup { font-family: Manrope, sans-serif; }
 .giant {
   font-size: clamp(3rem, 12vw, 160px);
   text-transform: uppercase;
-  color: #F4F1ED;
+  color: var(--fg);
 }
 html[dir="rtl"] .giant { text-transform: none; }
 .reveal {
   max-width: 560px;
   margin: 0;
-  color: #F4F1ED;
+  color: var(--fg);
   font-size: clamp(1rem, 2vw, 1.35rem);
   line-height: 1.7;
 }
@@ -161,8 +308,8 @@ html[dir="rtl"] .giant { text-transform: none; }
 .corner.c { bottom: 8%; inset-inline-start: 8%; }
 .corner.d { bottom: 8%; inset-inline-end: 6%; }
 .jack-sheet {
-  background: #F4F1ED;
-  color: #091426;
+  background: var(--sheet-bg);
+  color: var(--sheet-fg);
   border-radius: 48px 48px 0 0;
   padding: 80px 6vw 100px;
 }
@@ -184,7 +331,7 @@ html[dir="rtl"] .jack-sheet h2 { text-transform: none; }
   grid-template-columns: minmax(72px, 16vw) 1fr;
   gap: 16px;
   align-items: center;
-  border-top: 1px solid rgba(9, 20, 38, 0.15);
+  border-top: 1px solid var(--sheet-line);
   padding: 28px 0;
 }
 .jack-sheet li span {
@@ -192,7 +339,7 @@ html[dir="rtl"] .jack-sheet h2 { text-transform: none; }
   font-weight: 800;
   line-height: 0.8;
   font-family: Fraunces, Georgia, serif;
-  color: #C52D46;
+  color: var(--accent);
 }
 .jack-sheet strong {
   display: block;
@@ -205,7 +352,7 @@ html[dir="rtl"] .jack-sheet strong { text-transform: none; font-family: Vazirmat
   position: relative;
   z-index: 2;
   margin-top: -48px;
-  background: #091426;
+  background: var(--bg);
   border-radius: 48px 48px 0 0;
   padding: 48px 4vw 80px;
 }
@@ -213,9 +360,12 @@ html[dir="rtl"] .jack-sheet strong { text-transform: none; font-family: Vazirmat
 .stack-hold { height: 85vh; }
 .stack-card {
   position: sticky;
-  border: 2px solid rgba(244, 241, 237, 0.72);
+  border: 1px solid var(--glass-line);
   border-radius: 36px;
-  background: #091426;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.12), transparent 24%),
+    var(--glass-bg-strong);
+  box-shadow: var(--glass-shadow), var(--glass-inset);
   padding: 22px;
 }
 .stack-top {
@@ -229,15 +379,15 @@ html[dir="rtl"] .jack-sheet strong { text-transform: none; font-family: Vazirmat
   font-size: clamp(2.4rem, 6vw, 5rem);
   line-height: 0.8;
   font-family: Fraunces, Georgia, serif;
-  color: #C52D46;
+  color: var(--accent);
 }
 .stack-top small { display: block; opacity: 0.65; }
 .stack-top strong { font-size: clamp(1.1rem, 2vw, 1.6rem); }
 .stack-top a {
-  border: 2px solid rgba(244, 241, 237, 0.72);
+  border: 2px solid var(--line-strong);
   border-radius: 999px;
   padding: 10px 16px;
-  color: #F4F1ED;
+  color: var(--fg);
   text-decoration: none;
   white-space: nowrap;
 }
@@ -252,18 +402,26 @@ html[dir="rtl"] .jack-sheet strong { text-transform: none; font-family: Vazirmat
   object-fit: cover;
   object-position: top;
   border-radius: 28px;
-  background: #142642;
+  background: var(--navy);
 }
 .stack-shots > div img:first-child { height: clamp(130px, 16vw, 230px); }
 .stack-shots > div img:last-child { height: clamp(160px, 22vw, 340px); }
 .stack-shots > img { height: 100%; min-height: 300px; }
 .stack-shots.is-phone img { object-fit: contain; }
 @media (max-width: 800px) {
-  .corner { display: none; }
+  .corner,
+  .fog-notes,
+  .fog-sparks,
+  .fog-grid { display: none; }
   .stack-shots,
   .stack-top { grid-template-columns: 1fr; }
-  .fog-copy { margin-bottom: 6vh; }
+  .fog-copy { margin-bottom: 8vh; }
+  .fog-photo,
+  html[dir="rtl"] .fog-photo { object-position: 42% 12%; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .jack-mq > div { transform: none !important; }
+  .jack-mq > div,
+  .fog-photo,
+  .fog-sparks i,
+  .fog-scroll span { animation: none !important; transform: none !important; }
 }

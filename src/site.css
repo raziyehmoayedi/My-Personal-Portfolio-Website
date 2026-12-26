@@ -1,8 +1,7 @@
 .site {
   min-height: 100svh;
-  padding-top: 112px;
-  background: #091426;
-  color: #F4F1ED;
+  background: var(--bg);
+  color: var(--fg);
   font-family: Manrope, Vazirmatn, sans-serif;
 }
 html[dir="rtl"] .site {
@@ -19,13 +18,13 @@ html[dir="rtl"] .site {
   gap: 16px;
   min-height: 60px;
   padding: 6px 32px;
-  background: #091426;
-  border-bottom: 1px solid rgba(244, 241, 237, 0.1);
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
 }
 .site-nav a {
   letter-spacing: 0.01em;
   font-size: 0.92rem;
-  color: #F4F1ED;
+  color: var(--fg);
   text-decoration: none;
 }
 html[dir="rtl"] .site-nav a {
@@ -51,8 +50,8 @@ html[dir="rtl"] .site-nav a {
   gap: 26px;
 }
 .site-nav a.is-active {
-  color: #F4F1ED;
-  box-shadow: inset 0 -2px 0 #C52D46;
+  color: var(--fg);
+  box-shadow: inset 0 -2px 0 var(--accent);
 }
 .lang-switch {
   display: flex;
@@ -63,14 +62,14 @@ html[dir="rtl"] .site-nav a {
 .lang-switch button {
   border: 0;
   background: transparent;
-  color: #F4F1ED;
+  color: var(--fg);
   padding: 6px 12px;
   cursor: pointer;
   font: inherit;
 }
 .lang-switch button.on {
-  background: #C52D46;
-  color: #F4F1ED;
+  background: var(--accent);
+  color: var(--on-accent);
 }
 .nav-toggle {
   display: none;
@@ -114,7 +113,7 @@ html[dir="rtl"] .hero-v2 h1 {
   line-height: 1.7;
 }
 .eyebrow {
-  color: #F05265;
+  color: var(--accent-soft);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   font-size: 0.78rem;
@@ -151,7 +150,7 @@ html[dir="rtl"] .eyebrow {
   height: 126px;
   border-radius: 12px;
   overflow: hidden;
-  border: 1px solid rgba(244, 241, 237, 0.22);
+  border: 1px solid var(--line-strong);
   flex: none;
 }
 .mq-card img {
@@ -170,7 +169,7 @@ html[dir="rtl"] .mq-track {
 .page {
   width: min(1100px, calc(100% - 40px));
   margin: 0 auto;
-  padding: 56px 0 72px;
+  padding: calc(var(--header-space) + 8px) 0 72px;
 }
 .band h2,
 .page h1 {
@@ -178,7 +177,7 @@ html[dir="rtl"] .mq-track {
   line-height: 0.95;
   letter-spacing: -0.04em;
   margin-bottom: 18px;
-  color: #F4F1ED;
+  color: var(--fg);
 }
 html[dir="rtl"] .band h2,
 html[dir="rtl"] .page h1,
@@ -205,8 +204,8 @@ html[dir="rtl"] .page h2 {
   gap: 8px;
   text-align: start;
   color: inherit;
-  background: #142642;
-  border: 1px solid rgba(244, 241, 237, 0.18);
+  background: var(--surface);
+  border: 1px solid var(--line);
   border-radius: 18px;
   overflow: hidden;
   padding: 0 0 14px;
@@ -246,7 +245,7 @@ html[dir="rtl"] .page h2 {
 .skill-grid article,
 .learn,
 .timeline li {
-  border-top: 1px solid rgba(244, 241, 237, 0.16);
+  border-top: 1px solid var(--line);
   padding: 14px 0;
 }
 .timeline {
@@ -270,7 +269,7 @@ html[dir="rtl"] .page h2 {
   width: 100%;
   margin-top: 6px;
   border-radius: 12px;
-  border: 1px solid rgba(244, 241, 237, 0.3);
+  border: 1px solid var(--input-line);
   background: transparent;
   color: inherit;
   padding: 10px 12px;
@@ -295,18 +294,40 @@ html[dir="rtl"] .page h2 {
   width: min(560px, 100%);
   max-height: 90svh;
   overflow: auto;
-  background: #142642;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.16), transparent 28%),
+    var(--glass-bg-strong);
+  border: 1px solid var(--glass-line);
   border-radius: 20px;
+  box-shadow: var(--glass-shadow), var(--glass-inset);
+  backdrop-filter: blur(var(--glass-blur));
   padding: 20px;
+}
+.modal button {
+  margin-top: 8px;
+  border: 1px solid var(--glass-line);
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  padding: 8px 16px;
+  font: inherit;
+  cursor: pointer;
+  box-shadow: var(--glass-inset);
+}
+button.work-card {
+  width: 100%;
+  font: inherit;
 }
 .no-shot {
   height: 150px;
-  background: #142642;
+  background: var(--surface);
 }
 .site-foot {
   text-align: center;
   padding: 28px 16px 32px;
   font-size: 12px;
+  background: var(--ink);
+  color: var(--paper);
 }
 .site-foot .brand-logo {
   height: 108px;
@@ -315,6 +336,9 @@ html[dir="rtl"] .page h2 {
 .site-foot p {
   margin: 0;
   opacity: 0.5;
+}
+@media (max-width: 760px) {
+  :root { --header-space: 136px; }
 }
 @media (max-width: 800px) {
   .hero-v2,
@@ -332,7 +356,7 @@ html[dir="rtl"] .page h2 {
     flex-direction: column;
     align-items: flex-start;
     padding: 16px 24px 20px;
-    background: #091426;
+    background: var(--bg);
   }
   .site-nav nav.is-open { display: flex; }
   .mq-card { width: 160px; height: 96px; }

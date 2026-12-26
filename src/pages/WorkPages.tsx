@@ -2,7 +2,8 @@ import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { caseStudies, projectBySlug, publicProjects, type Project } from "../content/projects";
 import { ProjectVisual } from "../features/devices/DeviceFrames";
-import { SiteFrame, usePageMeta } from "../features/shell/SiteFrame";
+import { usePageMeta } from "../features/shell/shell.biz";
+import { SiteFrame } from "../features/shell/SiteFrame";
 import { useLang } from "../i18n/LanguageProvider";
 
 function Card({ item, onQuick }: { item: Project; onQuick: (item: Project) => void }) {
@@ -19,13 +20,13 @@ function Card({ item, onQuick }: { item: Project; onQuick: (item: Project) => vo
   );
   if (item.caseStudy) {
     return (
-      <Link className="work-card" to={`/projects/${item.slug}`}>
+      <Link className="work-card glass-tilt" to={`/projects/${item.slug}`}>
         {inner}
       </Link>
     );
   }
   return (
-    <button type="button" className="work-card" onClick={() => onQuick(item)}>
+    <button type="button" className="work-card glass-tilt" onClick={() => onQuick(item)}>
       {inner}
     </button>
   );

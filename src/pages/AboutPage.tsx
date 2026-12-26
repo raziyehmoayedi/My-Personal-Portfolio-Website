@@ -1,5 +1,6 @@
 import { education, experience, learning, profile, skills } from "../content/site";
-import { SiteFrame, usePageMeta } from "../features/shell/SiteFrame";
+import { usePageMeta } from "../features/shell/shell.biz";
+import { SiteFrame } from "../features/shell/SiteFrame";
 import { useLang } from "../i18n/LanguageProvider";
 
 const groups = [

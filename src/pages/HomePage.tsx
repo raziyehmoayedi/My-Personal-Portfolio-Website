@@ -1,6 +1,7 @@
 import { profile } from "../content/site";
 import { AtelierHome } from "../features/show/AtelierHome";
-import { SiteFrame, usePageMeta } from "../features/shell/SiteFrame";
+import { usePageMeta } from "../features/shell/shell.biz";
+import { SiteFrame } from "../features/shell/SiteFrame";
 import { useLang } from "../i18n/LanguageProvider";
 
 export function HomePage() {
