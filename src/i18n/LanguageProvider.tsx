@@ -11,8 +11,8 @@ type Ctx = {
 const LanguageContext = createContext<Ctx | null>(null);
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [lang, setLang] = useState<Lang>("en");
-  const dir = lang === "fa" ? "rtl" : "ltr";
+  const [lang, setLang] = useState<Lang>("fa");
+  const dir: "ltr" | "rtl" = lang === "fa" ? "rtl" : "ltr";
 
   useEffect(() => {
     document.documentElement.lang = lang === "fa" ? "fa" : "en";

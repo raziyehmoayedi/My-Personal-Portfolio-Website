@@ -1,52 +1,51 @@
 import { useEffect, useRef } from "react";
-import { characterScenes } from "../../content/character";
-import { projects } from "../../content/site";
+import { projects } from "../../content/projects";
+
+const shots = projects.filter((item) => item.device !== "thumb").map((item) => item.images[0]);
 
 export function Marquee() {
   const r1 = useRef<HTMLDivElement>(null);
   const r2 = useRef<HTMLDivElement>(null);
   const section = useRef<HTMLElement>(null);
-  const projectImgs = projects.filter((p) => p.image).map((p) => p.image);
-  const characterImgs = characterScenes.map((s) => s.image);
-  const imgs = [...characterImgs, ...projectImgs];
-  const row1 = [...imgs, ...imgs, ...imgs];
-  const row2 = [...imgs.slice().reverse(), ...imgs, ...imgs];
+  const row1 = [...shots, ...shots];
+  const row2 = [...shots.slice().reverse(), ...shots.slice().reverse()];
 
   useEffect(() => {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) return;
+    let frame = 0;
     const onScroll = () => {
-      if (!section.current || !r1.current || !r2.current) return;
-      const rect = section.current.getBoundingClientRect();
-      const scrolled = window.scrollY - (window.scrollY + rect.top) + window.innerHeight;
-      const offset = scrolled * 0.3;
-      r1.current.style.transform = `translateX(${offset - 200}px)`;
-      r2.current.style.transform = `translateX(${-(offset - 200)}px)`;
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        if (!section.current || !r1.current || !r2.current) return;
+        const rect = section.current.getBoundingClientRect();
+        const offset = (window.innerHeight - rect.top) * 0.25;
+        r1.current.style.transform = `translateX(${offset - 160}px)`;
+        r2.current.style.transform = `translateX(${-offset}px)`;
+      });
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+    };
   }, []);
 
   return (
-    <section className="marquee-section" ref={section}>
+    <section className="marquee-section" ref={section} aria-label="Project screenshots">
       <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-        <div style={{ overflow: "hidden" }}>
-          <div className="marquee-row" ref={r1}>
-            {row1.map((src, i) => (
-              <div className="marquee-tile" key={`a${i}`}>
-                <img src={src} alt="" />
-              </div>
-            ))}
+        {[row1, row2].map((row, index) => (
+          <div key={index} style={{ overflow: "hidden" }}>
+            <div className="marquee-row" ref={index === 0 ? r1 : r2}>
+              {row.map((src, i) => (
+                <div className="marquee-tile" key={`${index}-${i}`}>
+                  <img src={src} alt="" />
+                </div>
+              ))}
+            </div>
           </div>
-        </div>
-        <div style={{ overflow: "hidden" }}>
-          <div className="marquee-row" ref={r2}>
-            {row2.map((src, i) => (
-              <div className="marquee-tile" key={`b${i}`}>
-                <img src={src} alt="" />
-              </div>
-            ))}
-          </div>
-        </div>
+        ))}
       </div>
     </section>
   );

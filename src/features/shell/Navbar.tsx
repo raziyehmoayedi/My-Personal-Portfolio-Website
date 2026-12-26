@@ -1,53 +1,175 @@
-import { useState } from "react";
+
+import { useEffect, useState } from "react";
 import { copy, profile } from "../../content/site";
 import { useLang } from "../../i18n/LanguageProvider";
-
-const links = ["about", "experience", "projects", "skills", "learning", "contact"] as const;
+import "./Navbar.css";
+const links = [
+  "about",
+  "experience",
+  "projects",
+  "skills",
+  "learning",
+  "contact",
+] as const;
 
 export function Navbar() {
   const { lang, setLang } = useLang();
   const [open, setOpen] = useState(false);
+  const [active, setActive] = useState("hero");
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 40);
+    };
+
+    const sections = ["hero", ...links]
+      .map((id) => document.getElementById(id))
+      .filter(Boolean) as HTMLElement[];
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort(
+            (a, b) =>
+              b.intersectionRatio - a.intersectionRatio
+          );
+
+        if (visible[0]) {
+          setActive(visible[0].target.id);
+        }
+      },
+      {
+        rootMargin: "-25% 0px -60% 0px",
+        threshold: [0, 0.2, 0.5],
+      }
+    );
+
+    sections.forEach((section) => observer.observe(section));
+    window.addEventListener("scroll", handleScroll, {
+      passive: true,
+    });
+
+    handleScroll();
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, []);
+
+  const switchLanguage = () => {
+    setLang(lang === "en" ? "fa" : "en");
+  };
+
+  const closeMenu = () => setOpen(false);
+
   return (
-    <header className="fixed inset-x-0 top-0 z-40 border-b border-white/5 bg-[#07101c]/80 backdrop-blur-md">
-      <nav className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3 md:px-10">
-        <a href="#hero" className="flex items-center gap-2 text-sm font-semibold tracking-wide text-teal-100">
-          <img src="/logo.svg" alt="" width={28} height={28} />
-          {profile.name[lang]}
+    <header
+      className={`signature-header ${
+        scrolled ? "is-scrolled" : ""
+      }`}
+      dir={lang === "fa" ? "rtl" : "ltr"}
+    >
+      <div className="signature-header__glow" />
+
+      <nav className="signature-nav">
+        {/* Brand */}
+        <a
+          href="#hero"
+          className="signature-brand"
+          onClick={closeMenu}
+          aria-label={profile.name[lang]}
+        >
+          <span className="signature-brand__logo">
+            <img
+              src="/brand/logo-lockup.png"
+              alt=""
+            />
+          </span>
+          <span className="signature-brand__name">
+            {profile.name[lang]}
+          </span>
         </a>
-        <ul className="hidden items-center gap-5 text-sm text-slate-300 md:flex">
-          {links.map((k) => (
-            <li key={k}>
-              <a className="hover:text-teal-200" href={`#${k}`}>
-                {copy.nav[k][lang]}
-              </a>
-            </li>
+
+        {/* Desktop Navigation */}
+        <div className="signature-links">
+          {links.map((key) => (
+            <a
+              key={key}
+              href={`#${key}`}
+              className={`signature-link ${
+                active === key ? "active" : ""
+              }`}
+            >
+              {copy.nav[key][lang]}
+              <span className="signature-link__indicator" />
+            </a>
           ))}
-        </ul>
-        <div className="flex items-center gap-2">
+        </div>
+
+        {/* Actions */}
+        <div className="signature-actions">
+          <span className="signature-status">
+            <span className="signature-status__dot" />
+            <span>
+              {lang === "fa" ? "آماده همکاری" : "Available for work"}
+            </span>
+          </span>
+
           <button
             type="button"
-            className="rounded-full border border-teal-300/30 px-3 py-1 text-xs text-teal-100"
-            onClick={() => setLang(lang === "en" ? "fa" : "en")}
+            className="signature-language"
+            onClick={switchLanguage}
             aria-label="Switch language"
           >
-            {lang === "en" ? "FA" : "EN"}
+            <span>{lang === "en" ? "FA" : "EN"}</span>
+            <span className="signature-language__arrow">↗</span>
           </button>
-          <button type="button" className="md:hidden text-teal-100 text-sm" onClick={() => setOpen((v) => !v)}>
-            {open ? "×" : "☰"}
+
+          <button
+            type="button"
+            className="signature-menu-button"
+            onClick={() => setOpen((value) => !value)}
+            aria-expanded={open}
+            aria-label="Toggle navigation"
+          >
+            <span className={open ? "open" : ""} />
+            <span className={open ? "open" : ""} />
           </button>
         </div>
       </nav>
-      {open && (
-        <ul className="space-y-2 border-t border-white/5 px-5 py-4 text-sm text-slate-200 md:hidden">
-          {links.map((k) => (
-            <li key={k}>
-              <a href={`#${k}`} onClick={() => setOpen(false)}>
-                {copy.nav[k][lang]}
-              </a>
-            </li>
+
+      {/* Mobile Navigation */}
+      <div
+        className={`signature-mobile ${
+          open ? "is-open" : ""
+        }`}
+        aria-hidden={!open}
+      >
+        <div className="signature-mobile__inner">
+          <span className="signature-mobile__caption">
+            NAVIGATION / 00{links.length}
+          </span>
+
+          {links.map((key, index) => (
+            <a
+              key={key}
+              href={`#${key}`}
+              onClick={closeMenu}
+              tabIndex={open ? 0 : -1}
+              className={
+                active === key ? "active" : ""
+              }
+            >
+              <span>{String(index + 1).padStart(2, "0")}</span>
+              {copy.nav[key][lang]}
+              <span className="mobile-arrow">↗</span>
+            </a>
           ))}
-        </ul>
-      )}
+        </div>
+      </div>
     </header>
   );
 }

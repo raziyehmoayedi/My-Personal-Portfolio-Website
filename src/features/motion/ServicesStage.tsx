@@ -29,7 +29,12 @@ export function ServicesStage() {
         <FadeIn y={40}>
           <h2>{copy.expTitle[lang]}</h2>
         </FadeIn>
-        <p className="service-desc" style={{ textAlign: "center", margin: "24px auto 40px", maxWidth: 640 }}>
+        <p className="service-desc" style={{ textAlign: "start", margin: "24px auto 40px", maxWidth: 680, lineHeight: 1.9 }}>
+          {lang === "fa"
+            ? "خط کار از پشتیبانی و منابع انسانی شروع شد، بعد به رابط کاربری رسید. عدد هفت را نصف کنید: سه سال نرم‌افزار، چهار سال شبکه و بانک و منابع انسانی."
+            : "The line starts in support and HR, then turns into interface work. Split the seven years: three in software, four in networks, banking, and HR."}
+        </p>
+        <p className="service-desc" style={{ textAlign: "center", margin: "-24px auto 40px", maxWidth: 640 }}>
           {copy.expNote[lang]}
         </p>
         {experience.map((job, i) => (

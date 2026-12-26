@@ -3,8 +3,16 @@ export type Localized = { en: string; fa: string };
 export const profile = {
   name: { en: "Raziyeh Moayedi", fa: "راضیه مؤیدی" } satisfies Localized,
   heroTitle: {
-    en: "Frontend Developer  |  Developing Full-Stack Skills  |  Developing Product Manager Skills",
-    fa: "توسعه‌دهنده فرانت‌اند  |  در حال توسعه مهارت‌های Full-Stack  |  در حال توسعه مهارت‌های مدیریت محصول",
+    en: "Web Developer & Digital Product Builder",
+    fa: "توسعه‌دهنده وب و سازنده محصولات دیجیتال",
+  } satisfies Localized,
+  heroLine: {
+    en: "Frontend Specialist · Full-Stack Development · UI/UX · SEO · AI-Assisted Development",
+    fa: "متخصص فرانت‌اند · توسعه فول‌استک · UI/UX · SEO · توسعه با کمک هوش مصنوعی",
+  } satisfies Localized,
+  heroSentence: {
+    en: "I turn ideas and complex requirements into meaningful digital experiences.",
+    fa: "ایده‌ها و نیازهای پیچیده را به تجربه‌های دیجیتال معنادار تبدیل می‌کنم.",
   } satisfies Localized,
   location: { en: "Qazvin, Iran", fa: "قزوین، ایران" } satisfies Localized,
   email: "raziyehmoayedi@yahoo.com",

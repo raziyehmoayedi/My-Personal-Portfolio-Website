@@ -1,36 +1,22 @@
+import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { LanguageProvider } from "../i18n/LanguageProvider";
-import { copy, profile } from "../content/site";
-import { useLang } from "../i18n/LanguageProvider";
-import { AboutStage } from "../features/motion/AboutStage";
-import { CharacterStage } from "../features/motion/CharacterStage";
-import { ContactStage } from "../features/motion/ContactStage";
-import { HeroStage } from "../features/motion/HeroStage";
-import { Marquee } from "../features/motion/Marquee";
-import { ProjectsStage } from "../features/motion/ProjectsStage";
-import { ServicesStage } from "../features/motion/ServicesStage";
-
-function Shell() {
-  const { lang } = useLang();
-  return (
-    <main style={{ background: "#0C0C0C", overflowX: "clip" }}>
-      <HeroStage />
-      <Marquee />
-      <AboutStage />
-      <CharacterStage />
-      <ServicesStage />
-      <ProjectsStage />
-      <ContactStage />
-      <footer>
-        © {new Date().getFullYear()} {profile.name[lang]} · {copy.footer[lang]}
-      </footer>
-    </main>
-  );
-}
+import { AboutPage } from "../pages/AboutPage";
+import { ContactPage } from "../pages/ContactPage";
+import { HomePage } from "../pages/HomePage";
+import { ProjectDetailPage, ProjectsPage } from "../pages/WorkPages";
 
 export default function App() {
   return (
     <LanguageProvider>
-      <Shell />
+      <BrowserRouter>
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/projects" element={<ProjectsPage />} />
+          <Route path="/projects/:slug" element={<ProjectDetailPage />} />
+          <Route path="/about" element={<AboutPage />} />
+          <Route path="/contact" element={<ContactPage />} />
+        </Routes>
+      </BrowserRouter>
     </LanguageProvider>
   );
 }

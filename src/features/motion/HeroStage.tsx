@@ -1,15 +1,10 @@
 import { useEffect, useRef } from "react";
+import { Link } from "react-router-dom";
 import { copy, profile } from "../../content/site";
 import { useLang } from "../../i18n/LanguageProvider";
 import { FadeIn } from "./FadeIn";
 
-const links = [
-  ["about", "about"],
-  ["character", "characterTitle"],
-  ["experience", "experience"],
-  ["projects", "projects"],
-  ["contact", "contact"],
-] as const;
+const links = ["about", "experience", "projects", "contact"] as const;
 
 export function HeroStage() {
   const { lang, setLang } = useLang();
@@ -46,19 +41,38 @@ export function HeroStage() {
     <section className="jack-hero" id="hero">
       <FadeIn y={-20}>
         <nav className="jack-nav">
-          {links.map(([id, key]) => (
-            <a key={id} href={`#${id}`}>
-              {key === "characterTitle" ? copy.characterTitle[lang] : copy.nav[key][lang]}
-            </a>
-          ))}
+          {links.map((id) =>
+            id === "projects" ? (
+              <Link key={id} to="/projects">
+                {copy.nav.projects[lang]}
+              </Link>
+            ) : (
+              <a key={id} href={`#${id}`}>
+                {copy.nav[id][lang]}
+              </a>
+            ),
+          )}
           <button type="button" onClick={() => setLang(lang === "en" ? "fa" : "en")}>
             {lang === "en" ? "FA" : "EN"}
           </button>
         </nav>
       </FadeIn>
 
+      <div className="code-haze" aria-hidden="true">{`const role = "frontend"
+type Portal = { react: true; mobileFirst: true }
+// 3 years software · 4 years networks, banking, HR
+await deliver(problem → interface)`}</div>
+
       <FadeIn y={40} delay={150}>
-        <h1 className="jack-title grad-text">{copy.hugeName[lang]}</h1>
+        {lang === "fa" ? (
+          <h1 className="jack-title-fa grad-text">
+            سلام،
+            <br />
+            من راضیه‌ام
+          </h1>
+        ) : (
+          <h1 className="jack-title grad-text">{copy.hugeName.en}</h1>
+        )}
       </FadeIn>
 
       <div style={{ flex: 1 }} />
