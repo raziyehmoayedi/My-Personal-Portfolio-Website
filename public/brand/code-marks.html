@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>RM — code marks</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,560;0,9..144,700;1,9..144,560&family=IBM+Plex+Mono:wght@400;500&family=Vazirmatn:wght@500;700&display=swap" rel="stylesheet" />
+    <style>
+      * { box-sizing: border-box; }
+      body { margin: 0; display: grid; grid-template-columns: 1fr 1fr; background: #0b090a; }
+      .board {
+        min-height: 520px;
+        display: grid;
+        place-items: center;
+        padding: 40px 28px;
+        background: #110d10;
+        border: 1px solid rgba(195,107,131,.2);
+        position: relative;
+        color: #f7f1f2;
+      }
+      .n { position: absolute; top: 16px; left: 18px; color: #6d6166; font-family: "IBM Plex Mono", monospace; font-size: 12px; }
+      .mark { font-family: Fraunces, Georgia, serif; font-weight: 560; line-height: .9; text-align: center; }
+      .rose { color: #c36b83; }
+      .ivory { color: #f7f1f2; }
+      .sub { margin-top: 14px; font-family: "IBM Plex Mono", monospace; letter-spacing: .22em; font-size: 13px; color: #d995a9; }
+      .fa { margin-top: 8px; font-family: Vazirmatn, sans-serif; color: #eadccb; font-size: 16px; }
+      .huge { font-size: clamp(64px, 7vw, 104px); }
+      .code { font-family: "IBM Plex Mono", monospace; }
+    </style>
+  </head>
+  <body>
+    <section class="board">
+      <span class="n">01 · TAG</span>
+      <div class="mark">
+        <div class="huge"><span class="rose">&lt;/</span><span class="ivory">RM</span><span class="rose">&gt;</span></div>
+        <div class="sub">WEB DEVELOPER</div>
+        <div class="fa">برنامه‌نویس</div>
+      </div>
+    </section>
+
+    <section class="board">
+      <span class="n">02 · COMPONENT</span>
+      <div class="mark">
+        <div class="huge"><span class="rose">&lt;</span><span class="ivory">RM</span><span class="rose"> /&gt;</span></div>
+        <div class="sub">WEB DEVELOPER</div>
+        <div class="fa">سازندهٔ کامپوننت</div>
+      </div>
+    </section>
+
+    <section class="board">
+      <span class="n">03 · CALL</span>
+      <div class="mark">
+        <div class="huge"><span class="ivory">RM</span><span class="rose code">()</span></div>
+        <div class="sub">WEB DEVELOPER</div>
+        <div class="fa">برنامه‌نویس</div>
+      </div>
+    </section>
+
+    <section class="board">
+      <span class="n">04 · COMMENT</span>
+      <div class="mark">
+        <div class="huge"><span class="rose">//</span> <span class="ivory">RM</span></div>
+        <div class="sub">WEB DEVELOPER</div>
+        <div class="fa">برنامه‌نویس</div>
+      </div>
+    </section>
+
+    <section class="board">
+      <span class="n">05 · BLOCK</span>
+      <div class="mark">
+        <div class="huge" style="font-size:72px"><span class="ivory">RM</span> <span class="rose">{</span></div>
+        <div class="code" style="color:#eadccb;font-size:18px;margin-top:8px">web developer</div>
+        <div class="huge rose" style="font-size:72px">}</div>
+      </div>
+    </section>
+
+    <section class="board">
+      <span class="n">06 · CONST</span>
+      <div class="mark" style="text-align:left">
+        <div class="code rose" style="font-size:18px">const</div>
+        <div class="huge ivory">RM</div>
+        <div class="code" style="color:#eadccb;margin-top:8px">= web developer</div>
+        <div class="fa">برنامه‌نویس</div>
+      </div>
+    </section>
+
+    <section class="board">
+      <span class="n">07 · PROMPT</span>
+      <div class="mark code" style="text-align:left;width:min(420px,80%)">
+        <div style="color:#6d6166;font-size:14px">~/portfolio</div>
+        <div class="huge" style="font-size:68px"><span class="rose">&gt;_</span><span class="ivory">RM</span></div>
+        <div class="sub" style="letter-spacing:.14em">WEB DEVELOPER</div>
+      </div>
+    </section>
+
+    <section class="board">
+      <span class="n">08 · SLASH STEM</span>
+      <div style="display:flex;align-items:center;gap:28px">
+        <svg width="210" height="150" viewBox="0 0 210 150" aria-label="RM monogram">
+          <path d="M18 132 V22 H62 C92 22 104 38 104 56 C104 76 90 88 62 88 H36" fill="none" stroke="#F7F1F2" stroke-width="7" stroke-linecap="round"/>
+          <path d="M48 88 L118 132" fill="none" stroke="#C36B83" stroke-width="7" stroke-linecap="round"/>
+          <path d="M108 24 L146 86 L184 24" fill="none" stroke="#F7F1F2" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M184 24 V132" fill="none" stroke="#F7F1F2" stroke-width="7" stroke-linecap="round"/>
+        </svg>
+        <div>
+          <div class="sub">WEB DEVELOPER</div>
+          <div class="fa">برنامه‌نویس</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="board">
+      <span class="n">09 · RETURN</span>
+      <div class="mark">
+        <div class="code rose" style="letter-spacing:.2em;font-size:14px">RETURN</div>
+        <div class="huge ivory">RM</div>
+        <div class="code" style="margin-top:10px;color:#eadccb">web developer</div>
+      </div>
+    </section>
+
+    <section class="board">
+      <span class="n">10 · SELECTOR</span>
+      <div class="mark">
+        <div class="huge" style="font-size:78px"><span class="ivory">RM</span><span class="rose">:dev</span></div>
+        <div class="sub">WEB DEVELOPER</div>
+        <div class="fa">برنامه‌نویس</div>
+      </div>
+    </section>
+  </body>
+</html>

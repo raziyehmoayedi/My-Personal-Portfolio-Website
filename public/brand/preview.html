@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Raziyeh Moayedi — logo studies</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,640&family=Manrope:wght@500;600&display=swap" rel="stylesheet" />
+    <style>
+      * { box-sizing: border-box; }
+      body { margin: 0; background: #110d10; color: #f7f1f2; font-family: Manrope, sans-serif; }
+      main { width: min(1080px, calc(100% - 40px)); margin: 40px auto 80px; }
+      h1 { font-family: Fraunces, Georgia, serif; font-weight: 560; font-size: 42px; margin: 0 0 8px; }
+      .lead { color: #999097; max-width: 46rem; line-height: 1.7; }
+      article { direction: ltr; display: grid; grid-template-columns: 120px minmax(280px, 1fr) 240px; gap: 28px; align-items: center; border-top: 1px solid rgba(195,107,131,.28); padding: 32px 0; }
+      figure { margin: 0; display: grid; gap: 10px; justify-items: center; }
+      figcaption { color: #d995a9; font-size: 12px; letter-spacing: .08em; }
+      p { margin: 8px 0 0; color: #cfc4c6; line-height: 1.6; }
+      .row { display: flex; gap: 28px; align-items: center; flex-wrap: wrap; }
+      .on-light { background: #f7f1f2; border-radius: 16px; padding: 14px 16px; }
+      article > div:last-child { direction: rtl; }
+      h2 { margin: 0; font-size: 18px; font-weight: 600; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>پنج نشان برای راضیه مؤیدی</h1>
+      <p class="lead">هر مدل یک نسخهٔ مربعی برای گیت‌هاب و پروفایل دارد، و یک نسخهٔ افقی برای هدر و رزومه. همه وکتورند، بدون سایه و بدون درخشش.</p>
+
+      <article>
+        <figure>
+          <div id="m1"></div>
+          <figcaption>01 · LIGATURE</figcaption>
+        </figure>
+        <div class="row" id="l1"></div>
+        <div>
+          <h2>نشان به‌هم‌پیوسته</h2>
+          <p>R و M کنار هم‌اند. فقط پای R رز است.</p>
+        </div>
+      </article>
+
+      <article>
+        <figure>
+          <div id="m2"></div>
+          <figcaption>02 · BRACE</figcaption>
+        </figure>
+        <div class="row" id="l2"></div>
+        <div>
+          <h2>آکولاد</h2>
+          <p>RM داخل آکولاد. برای هدر و برای آواتار.</p>
+        </div>
+      </article>
+
+      <article>
+        <figure>
+          <div id="m3"></div>
+          <figcaption>03 · SLASH</figcaption>
+        </figure>
+        <div class="row" id="l3"></div>
+        <div>
+          <h2>اسلش کد</h2>
+          <p>اسلش رز بین دو حرف، مثل درون &lt;/&gt;، بدون شلوغی.</p>
+        </div>
+      </article>
+
+      <article>
+        <figure>
+          <div id="m4"></div>
+          <figcaption>04 · SEAL</figcaption>
+        </figure>
+        <div class="row" id="l4"></div>
+        <div>
+          <h2>مهر</h2>
+          <p>برای عکس پروفایل و گیت‌هاب. در اندازهٔ کوچک هنوز خواناست.</p>
+        </div>
+      </article>
+
+      <article>
+        <figure>
+          <div id="m5"></div>
+          <figcaption>05 · TILE</figcaption>
+        </figure>
+        <div class="row on-light" id="l5"></div>
+        <div>
+          <h2>کاشی زرشکی</h2>
+          <p>برای زمینهٔ روشن، مثل رزومه. &lt;/&gt; فقط ریزِ داخل نشان است.</p>
+        </div>
+      </article>
+    </main>
+    <script>
+      const name = "Raziyeh Moayedi";
+      const role = "Web Developer & Digital Product Builder";
+
+      const ligature = `<svg viewBox="0 0 78 72" width="112" height="104" aria-hidden="true">
+        <path d="M8 60 V12 H24 C34 12 38 18 38 26 C38 34 34 39 24 39 H16" fill="none" stroke="#F7F1F2" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M20 39 L36 60" fill="none" stroke="#C36B83" stroke-width="3.2" stroke-linecap="round"/>
+        <path d="M46 12 V60 M46 12 L58 32 L70 12 V60" fill="none" stroke="#F7F1F2" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>`;
+
+      const brace = `<svg viewBox="0 0 80 80" width="112" height="112" aria-hidden="true">
+        <rect width="80" height="80" rx="18" fill="#21151B"/>
+        <text x="13" y="52" fill="#C36B83" font-family="Fraunces, Georgia, serif" font-size="34">{</text>
+        <text x="40" y="48" text-anchor="middle" fill="#F7F1F2" font-family="Fraunces, Georgia, serif" font-size="20" font-weight="640">RM</text>
+        <text x="55" y="52" fill="#C36B83" font-family="Fraunces, Georgia, serif" font-size="34">}</text>
+      </svg>`;
+
+      const slash = `<svg viewBox="0 0 92 80" width="120" height="104" aria-hidden="true">
+        <text x="2" y="54" fill="#F7F1F2" font-family="Fraunces, Georgia, serif" font-size="42">R</text>
+        <path d="M40 20 L52 60" stroke="#C36B83" stroke-width="2.5" stroke-linecap="round"/>
+        <text x="54" y="54" fill="#F7F1F2" font-family="Fraunces, Georgia, serif" font-size="42">M</text>
+      </svg>`;
+
+      const seal = `<svg viewBox="0 0 80 80" width="112" height="112" aria-hidden="true">
+        <circle cx="40" cy="40" r="30" fill="none" stroke="#C36B83" stroke-width="1.5"/>
+        <text x="40" y="48" text-anchor="middle" fill="#F7F1F2" font-family="Fraunces, Georgia, serif" font-size="26" font-weight="640">RM</text>
+      </svg>`;
+
+      const tile = `<svg viewBox="0 0 80 80" width="112" height="112" aria-hidden="true">
+        <rect width="80" height="80" rx="18" fill="#542536"/>
+        <text x="40" y="46" text-anchor="middle" fill="#F7F1F2" font-family="Fraunces, Georgia, serif" font-size="26" font-weight="640">RM</text>
+        <text x="40" y="64" text-anchor="middle" fill="#D995A9" font-family="Manrope, sans-serif" font-size="9" letter-spacing="1">&lt;/&gt;</text>
+      </svg>`;
+
+      function lockup(mark, ink = "#F7F1F2", roleInk = "#C36B83") {
+        return `<div style="display:flex;align-items:center;gap:14px">${mark}
+          <div>
+            <div style="font-family:Fraunces,Georgia,serif;font-size:28px;line-height:1;color:${ink}">${name}</div>
+            <div style="margin-top:6px;font-size:12px;letter-spacing:.04em;color:${roleInk}">${role}</div>
+          </div>
+        </div>`;
+      }
+
+      document.getElementById("m1").innerHTML = ligature;
+      document.getElementById("l1").innerHTML = lockup(ligature);
+      document.getElementById("m2").innerHTML = brace;
+      document.getElementById("l2").innerHTML = lockup(brace);
+      document.getElementById("m3").innerHTML = slash;
+      document.getElementById("l3").innerHTML = lockup(slash);
+      document.getElementById("m4").innerHTML = seal;
+      document.getElementById("l4").innerHTML = lockup(seal);
+      document.getElementById("m5").innerHTML = tile;
+      document.getElementById("l5").innerHTML = lockup(tile, "#21151B", "#542536");
+    </script>
+  </body>
+</html>
