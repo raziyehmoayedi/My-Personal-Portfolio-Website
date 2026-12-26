@@ -34,7 +34,7 @@
   display: block;
 }
 .cine-title.fa {
-  font-family: Vazirmatn, sans-serif;
+  font-family: var(--font-fa);
   text-transform: none;
   letter-spacing: 0;
   font-size: clamp(3.4rem, 9vw, 7.5rem);
@@ -75,7 +75,7 @@
   line-height: 1.45;
 }
 html[dir="rtl"] .cine-bottom p {
-  font-family: Vazirmatn, sans-serif;
+  font-family: var(--font-fa);
   max-width: 14em;
 }
 .pill {
@@ -191,7 +191,7 @@ html[dir="rtl"] .cine-end h2,
 html[dir="rtl"] .scan-copy h2,
 html[dir="rtl"] .cine-sheet h2,
 html[dir="rtl"] .cine-title {
-  font-family: Vazirmatn, sans-serif;
+  font-family: var(--font-fa);
   text-transform: none;
   letter-spacing: 0;
   line-height: 1.15;
@@ -259,7 +259,7 @@ html[dir="rtl"] .chapter { letter-spacing: 0; text-transform: none; }
   font-size: clamp(1.1rem, 2vw, 1.8rem);
   text-transform: uppercase;
 }
-html[dir="rtl"] .cine-sheet strong { text-transform: none; font-family: Vazirmatn, sans-serif; }
+html[dir="rtl"] .cine-sheet strong { text-transform: none; font-family: var(--font-fa); }
 .cine-sheet p { margin: 6px 0 0; opacity: 0.65; max-width: 42rem; }
 .stack-hold { height: 100vh; }
 .stack-card {
@@ -410,7 +410,7 @@ html[dir="rtl"] .cine-sheet strong { text-transform: none; font-family: Vazirmat
   line-height: 1.45;
 }
 html[dir="rtl"] .scan-code p {
-  font-family: Vazirmatn, sans-serif;
+  font-family: var(--font-fa);
 }
 .scan-code em {
   font-style: normal;

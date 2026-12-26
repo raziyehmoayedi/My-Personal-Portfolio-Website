@@ -1,10 +1,9 @@
+import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { motion, useReducedMotion } from "motion/react";
+import { useReducedMotion } from "motion/react";
 import { profile, services } from "../../content/site";
 import { useLang } from "../../i18n/LanguageProvider";
 import { usePortraitParallax } from "./fogHero.biz";
-
-const ease = [0.22, 1, 0.36, 1] as const;
 
 export function FogHero() {
   const { lang } = useLang();
@@ -12,8 +11,11 @@ export function FogHero() {
   const reduce = useReducedMotion();
   const root = usePortraitParallax(reduce);
 
-  const line = fa ? ["سازنده", "محصول"] : ["Digital", "Product"];
+  const line = fa ? "سازنده محصول" : "Digital Product";
   const accent = fa ? "دیجیتال" : "Builder";
+  const role = fa ? "توسعه‌دهنده وب و" : "Web developer &";
+  const projects = fa ? "پروژه‌ها را ببین" : "Explore my projects";
+  const about = fa ? "درباره من" : "About me";
   const notes = ["React", "TypeScript", services[0].name[lang]];
 
   return (
@@ -30,43 +32,32 @@ export function FogHero() {
           <li key={note}>{note}</li>
         ))}
       </ul>
-      <motion.div
-        className="fog-copy"
-        initial={reduce ? false : "hidden"}
-        animate="show"
-        variants={{
-          hidden: {},
-          show: { transition: { staggerChildren: 0.12, delayChildren: 0.15 } },
-        }}
-      >
-        <motion.p className="eye" variants={rise(reduce)}>
-          {fa ? "توسعه‌دهنده وب و" : "Web developer &"}
-        </motion.p>
-        <h1>
-          {line.map((word) => (
-            <motion.span className="fog-word" key={word} variants={rise(reduce)}>
-              {word}{" "}
-            </motion.span>
-          ))}
-          <motion.span className="fog-accent" variants={rise(reduce)}>
-            {accent}
-          </motion.span>
-        </h1>
-        <motion.p className="lockup" variants={rise(reduce)}>
-          {profile.heroTitle[lang === "fa" ? "en" : "fa"]}
-        </motion.p>
-        <motion.p className="lead" variants={rise(reduce)}>
-          {profile.heroSentence[lang]}
-        </motion.p>
-        <motion.div className="hero-actions" variants={rise(reduce)}>
-          <Link className="btn solid" to="/projects">
-            {fa ? "پروژه‌ها را ببین" : "Explore my projects"}
-          </Link>
-          <Link className="btn ghost" to="/about">
-            {fa ? "درباره من" : "About me"}
-          </Link>
-        </motion.div>
-      </motion.div>
+      <div className="fog-copy">
+        <div className={reduce ? "fog-type is-static" : "fog-type"}>
+          <p className="eye">{role}</p>
+          <h1>
+            <span className="fog-word">{line} </span>
+            <span className="fog-accent">{accent}</span>
+          </h1>
+          <p className="lockup">{profile.heroTitle[lang === "fa" ? "en" : "fa"]}</p>
+          <p className="lead">{profile.heroSentence[lang]}</p>
+          <div className="hero-actions">
+            <Link className="btn solid" to="/projects">{projects}</Link>
+            <Link className="btn ghost" to="/about">{about}</Link>
+          </div>
+        </div>
+        {!reduce && (
+          <HtmlEditor
+            role={role}
+            line={line}
+            accent={accent}
+            title={profile.heroTitle[lang === "fa" ? "en" : "fa"]}
+            sentence={profile.heroSentence[lang]}
+            projects={projects}
+            about={about}
+          />
+        )}
+      </div>
       <a className="fog-scroll" href="#selected-work">
         <span />
         <em>{fa ? "ادامه" : "Scroll"}</em>
@@ -75,10 +66,73 @@ export function FogHero() {
   );
 }
 
-function rise(reduce: boolean | null) {
-  if (reduce) return { hidden: { opacity: 1 }, show: { opacity: 1 } };
-  return {
-    hidden: { opacity: 0, y: 22, filter: "blur(8px)" },
-    show: { opacity: 1, y: 0, filter: "blur(0px)", transition: { duration: 0.75, ease } },
-  };
+function HtmlEditor({
+  role,
+  line,
+  accent,
+  title,
+  sentence,
+  projects,
+  about,
+}: {
+  role: string;
+  line: string;
+  accent: string;
+  title: string;
+  sentence: string;
+  projects: string;
+  about: string;
+}) {
+  const rows: ReactNode[] = [
+    <Tag key="s" name="section" attrs={[["class", "hero"]]} />,
+    <span key="p1">{"  "}<Tag name="p" attrs={[["class", "role"]]} /></span>,
+    <span key="role">{"    "}<bdi className="tok-x">{role}</bdi></span>,
+    <span key="p1c">{"  "}<Tag name="p" close /></span>,
+    <span key="h">{"  "}<Tag name="h1" /></span>,
+    <span key="line">{"    "}<bdi className="tok-x">{line}</bdi></span>,
+    <span key="em">{"    "}<Tag name="em" />{<bdi className="tok-x">{accent}</bdi>}<Tag name="em" close /></span>,
+    <span key="hc">{"  "}<Tag name="h1" close /></span>,
+    <span key="t">{"  "}<Tag name="p" attrs={[["class", "title"]]} /></span>,
+    <span key="title">{"    "}<bdi className="tok-x">{title}</bdi></span>,
+    <span key="tc">{"  "}<Tag name="p" close /></span>,
+    <span key="lead">{"  "}<Tag name="p" attrs={[["class", "lead"]]} /> <bdi className="tok-x">{sentence}</bdi> <Tag name="p" close /></span>,
+    <span key="a1">{"  "}<Tag name="a" attrs={[["href", "/projects"]]} /> <bdi className="tok-x">{projects}</bdi> <Tag name="a" close /></span>,
+    <span key="a2">{"  "}<Tag name="a" attrs={[["href", "/about"]]} /> <bdi className="tok-x">{about}</bdi> <Tag name="a" close /></span>,
+    <Tag key="sc" name="section" close />,
+  ];
+
+  return (
+    <div className="vscode" aria-hidden="true">
+      <div className="vscode__bar">
+        <span className="vscode__dots"><i /><i /><i /></span>
+        <span className="vscode__file">hero.html</span>
+      </div>
+      <div className="vscode__body">
+        <ol>
+          {rows.map((row, index) => (
+            <li key={index}>{row}</li>
+          ))}
+        </ol>
+        <span className="vscode__scan" />
+      </div>
+    </div>
+  );
+}
+
+function Tag({ name, close, attrs }: { name: string; close?: boolean; attrs?: [string, string][] }) {
+  return (
+    <>
+      <span className="tok-p">&lt;{close ? "/" : ""}</span>
+      <span className="tok-t">{name}</span>
+      {attrs?.map(([key, value]) => (
+        <span key={key}>
+          {" "}
+          <span className="tok-a">{key}</span>
+          <span className="tok-p">=</span>
+          <span className="tok-s">&quot;{value}&quot;</span>
+        </span>
+      ))}
+      <span className="tok-p">&gt;</span>
+    </>
+  );
 }

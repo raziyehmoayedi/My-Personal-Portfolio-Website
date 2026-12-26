@@ -1,20 +1,26 @@
 @import "tailwindcss";
 
 @font-face {
-  font-family: Vazirmatn;
-  src: url("/fonts/Vazirmatn-Regular.ttf") format("truetype");
+  font-family: Sahel;
+  src: url("/fonts/Sahel-Regular.woff2") format("woff2");
   font-weight: 400;
   font-display: swap;
 }
 @font-face {
-  font-family: Vazirmatn;
-  src: url("/fonts/Vazirmatn-Medium.ttf") format("truetype");
+  font-family: Sahel;
+  src: url("/fonts/Sahel-SemiBold.woff2") format("woff2");
   font-weight: 500;
   font-display: swap;
 }
 @font-face {
-  font-family: Vazirmatn;
-  src: url("/fonts/Vazirmatn-Bold.ttf") format("truetype");
+  font-family: Sahel;
+  src: url("/fonts/Sahel-SemiBold.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: Sahel;
+  src: url("/fonts/Sahel-Bold.woff2") format("woff2");
   font-weight: 700;
   font-display: swap;
 }
@@ -27,6 +33,10 @@
   --crimson: #C52D46;
   --coral: #F05265;
   --white: #ffffff;
+  --font-en: Manrope, Sahel, system-ui, sans-serif;
+  --font-display: Fraunces, Georgia, serif;
+  --font-fa: Sahel, Manrope, system-ui, sans-serif;
+  --font-fa-display: Sahel, Fraunces, Georgia, serif;
   --header-space: 188px;
   --bg: var(--ink);
   --fg: var(--paper);
@@ -87,12 +97,12 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--fg);
-  font-family: Manrope, Vazirmatn, system-ui, sans-serif;
+  font-family: var(--font-en);
   overflow-x: hidden;
 }
 
 html[lang="fa"] body {
-  font-family: Vazirmatn, system-ui, sans-serif;
+  font-family: var(--font-fa);
 }
 
 html[dir="rtl"] .jack-nav a,
@@ -107,7 +117,7 @@ html[dir="rtl"] .services-jack h2 {
 }
 
 .jack-title-fa {
-  font-family: Vazirmatn, system-ui, sans-serif;
+  font-family: var(--font-fa);
   font-weight: 700;
   text-transform: none;
   letter-spacing: 0;
@@ -127,7 +137,7 @@ html[dir="rtl"] .jack-bottom {
 html[dir="rtl"] .jack-tag {
   max-width: 22rem;
   text-align: start;
-  font-family: Vazirmatn, system-ui, sans-serif;
+  font-family: var(--font-fa);
   font-size: clamp(0.95rem, 1.6vw, 1.2rem);
   line-height: 1.9;
 }
@@ -543,7 +553,7 @@ html[dir="rtl"] .ghost-btn,
 html[dir="rtl"] .mock-note {
   text-transform: none;
   letter-spacing: 0;
-  font-family: Vazirmatn, system-ui, sans-serif;
+  font-family: var(--font-fa);
 }
 
 .about-compose {
@@ -583,7 +593,7 @@ html[dir="rtl"] .mock-note {
   margin: 12px 0 16px;
 }
 .fa-display {
-  font-family: Vazirmatn, system-ui, sans-serif;
+  font-family: var(--font-fa);
 }
 .lede,
 .detail-block p,

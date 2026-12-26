@@ -2,10 +2,10 @@
   min-height: 100svh;
   background: var(--bg);
   color: var(--fg);
-  font-family: Manrope, Vazirmatn, sans-serif;
+  font-family: var(--font-en);
 }
 html[dir="rtl"] .site {
-  font-family: Vazirmatn, Manrope, sans-serif;
+  font-family: var(--font-fa);
 }
 .site-nav {
   position: sticky;
@@ -28,7 +28,7 @@ html[dir="rtl"] .site {
   text-decoration: none;
 }
 html[dir="rtl"] .site-nav a {
-  font-family: Vazirmatn, sans-serif;
+  font-family: var(--font-fa);
 }
 .brand {
   display: flex;
@@ -99,7 +99,7 @@ html[dir="rtl"] .site-nav a {
   max-width: 11ch;
 }
 html[dir="rtl"] .hero-v2 h1 {
-  font-family: Vazirmatn, system-ui, sans-serif;
+  font-family: var(--font-fa);
   letter-spacing: 0;
   line-height: 1.25;
   font-size: clamp(2rem, 4.6vw, 3.6rem);
@@ -121,7 +121,7 @@ html[dir="rtl"] .hero-v2 h1 {
 html[dir="rtl"] .eyebrow {
   letter-spacing: 0;
   text-transform: none;
-  font-family: Vazirmatn, system-ui, sans-serif;
+  font-family: var(--font-fa);
 }
 .hero-actions {
   display: flex;
@@ -182,7 +182,7 @@ html[dir="rtl"] .mq-track {
 html[dir="rtl"] .band h2,
 html[dir="rtl"] .page h1,
 html[dir="rtl"] .page h2 {
-  font-family: Vazirmatn, system-ui, sans-serif;
+  font-family: var(--font-fa);
 }
 .band p,
 .page p,

@@ -1,4 +1,4 @@
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { motion, useScroll, useTransform, type MotionValue } from "motion/react";
 import { publicProjects } from "../../content/projects";
@@ -8,11 +8,22 @@ import { FogHero } from "./FogHero";
 import "./atelier.css";
 
 const shots = publicProjects.filter((item) => item.device !== "thumb" && item.images[0]);
-const marquee = [
-  ...shots.map((item) => item.images[0]),
-  "/images/character/renders/10-portrait.webp",
-  "/images/character/renders/05-frontend.webp",
-  "/images/character/renders/01-coding-desk.webp",
+const tools: { name: string; icon: string; mark: string }[] = [
+  { name: "HTML", icon: "/icons/html5.svg", mark: "#E34F26" },
+  { name: "CSS", icon: "/icons/css3.svg", mark: "#1572B6" },
+  { name: "JavaScript", icon: "/icons/javascript.svg", mark: "#F7DF1E" },
+  { name: "React", icon: "/icons/react.svg", mark: "#61DAFB" },
+  { name: "TypeScript", icon: "/icons/typescript.svg", mark: "#3178C6" },
+  { name: "Tailwind", icon: "/icons/tailwindcss.svg", mark: "#06B6D4" },
+  { name: "Redux", icon: "/icons/redux.svg", mark: "#764ABC" },
+  { name: "Sass", icon: "/icons/sass.svg", mark: "#CC6699" },
+  { name: "Git", icon: "/icons/git.svg", mark: "#F05032" },
+  { name: "GitHub", icon: "/icons/github.svg", mark: "var(--fg)" },
+  { name: "GitLab", icon: "/icons/gitlab.svg", mark: "#FC6D26" },
+  { name: "PHP", icon: "/icons/php.svg", mark: "#777BB4" },
+  { name: "Laravel", icon: "/icons/laravel.svg", mark: "#FF2D20" },
+  { name: "MySQL", icon: "/icons/mysql.svg", mark: "#4479A1" },
+  { name: "Figma", icon: "/icons/figma.svg", mark: "#F24E1E" },
 ];
 
 const story = {
@@ -29,7 +40,7 @@ export function AtelierHome() {
     <div className="atelier">
       <FogHero />
 
-      <ScrollMarquee shots={marquee} label={fa ? "نمای کارها" : "Selected visuals"} />
+      <ScrollMarquee tools={tools} label={fa ? "ابزارها" : "Tools"} />
 
       <section className="jack-about">
         <img className="corner a" src="/images/character/renders/03-thinking.webp" alt="" />
@@ -84,7 +95,17 @@ export function AtelierHome() {
   );
 }
 
-function ScrollMarquee({ shots, label }: { shots: string[]; label: string }) {
+function ToolChip({ tool }: { tool: (typeof tools)[number] }) {
+  const style = { "--icon": `url(${tool.icon})`, "--mark": tool.mark } as CSSProperties;
+  return (
+    <span className="tool-chip">
+      <i style={style} />
+      {tool.name}
+    </span>
+  );
+}
+
+function ScrollMarquee({ tools, label }: { tools: { name: string; icon: string; mark: string }[]; label: string }) {
   const ref = useRef<HTMLElement>(null);
   const rowA = useRef<HTMLDivElement>(null);
   const rowB = useRef<HTMLDivElement>(null);
@@ -105,18 +126,18 @@ function ScrollMarquee({ shots, label }: { shots: string[]; label: string }) {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
-  const first = [...shots.slice(0, 6), ...shots.slice(0, 6), ...shots.slice(0, 6)];
-  const second = [...shots.slice(3), ...shots.slice(3), ...shots.slice(3)];
+  const first = [...tools, ...tools];
+  const second = [...tools.slice(7), ...tools.slice(0, 7), ...tools.slice(7), ...tools.slice(0, 7)];
   return (
     <section className="jack-mq" id="selected-work" ref={ref} aria-label={label}>
       <div ref={rowA}>
-        {first.map((src, i) => (
-          <img key={`a${i}`} src={src} alt="" loading="lazy" />
+        {first.map((tool, i) => (
+          <ToolChip tool={tool} key={`a${tool.name}${i}`} />
         ))}
       </div>
       <div ref={rowB}>
-        {second.map((src, i) => (
-          <img key={`b${i}`} src={src} alt="" loading="lazy" />
+        {second.map((tool, i) => (
+          <ToolChip tool={tool} key={`b${tool.name}${i}`} />
         ))}
       </div>
     </section>

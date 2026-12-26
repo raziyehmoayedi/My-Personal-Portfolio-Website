@@ -243,7 +243,7 @@ html[data-theme="light"] .signature-mobile a {
 }
 html[dir="rtl"] .signature-link,
 html[dir="rtl"] .signature-mobile a {
-  font-family: Vazirmatn, sans-serif;
+  font-family: var(--font-fa);
 }
 
 .signature-language__arrow {
