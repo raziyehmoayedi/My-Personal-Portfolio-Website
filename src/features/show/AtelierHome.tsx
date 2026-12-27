@@ -1,6 +1,6 @@
 import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { motion, useScroll, useTransform, type MotionValue } from "motion/react";
+import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "motion/react";
 import { publicProjects } from "../../content/projects";
 import { services } from "../../content/site";
 import { useLang } from "../../i18n/LanguageProvider";
@@ -31,6 +31,17 @@ const story = {
   fa: "هفت سال کار دارم، نه هفت سال برنامه‌نویسی. چهار سالش شبکه، بانک و منابع انسانی بود. سه سال است رابط محصول می‌سازم. ایده‌ها و نیازهای پیچیده را به تجربه‌های دیجیتال معنادار تبدیل می‌کنم.",
 };
 
+const volumes = {
+  en: [
+    { value: "4", label: "Networks, banking, human resources", depth: "far" },
+    { value: "3", label: "Product interfaces", depth: "near" },
+  ],
+  fa: [
+    { value: "۴", label: "شبکه، بانک و منابع انسانی", depth: "far" },
+    { value: "۳", label: "رابط محصول", depth: "near" },
+  ],
+};
+
 export function AtelierHome() {
   const { lang } = useLang();
   const fa = lang === "fa";
@@ -42,17 +53,7 @@ export function AtelierHome() {
 
       <ScrollMarquee tools={tools} label={fa ? "ابزارها" : "Tools"} />
 
-      <section className="jack-about">
-        <img className="corner a" src="/images/character/renders/03-thinking.webp" alt="" />
-        <img className="corner b" src="/images/character/renders/05-frontend.webp" alt="" />
-        <img className="corner c" src="/images/character/renders/01-coding-desk.webp" alt="" />
-        <img className="corner d" src="/images/character/renders/06-creative.webp" alt="" />
-        <h2 className="giant">{fa ? "درباره من" : "About me"}</h2>
-        <RevealLine text={story[lang]} />
-        <Link className="btn solid" to="/contact">
-          {fa ? "ارتباط با من" : "Contact me"}
-        </Link>
-      </section>
+      <AboutStage lang={lang} fa={fa} />
 
       <section className="jack-sheet">
         <h2>{fa ? "چه می‌سازم" : "What I build"}</h2>
@@ -144,11 +145,106 @@ function ScrollMarquee({ tools, label }: { tools: { name: string; icon: string; 
   );
 }
 
+function AboutStage({ lang, fa }: { lang: "en" | "fa"; fa: boolean }) {
+  const ref = useRef<HTMLElement>(null);
+  const reduce = useReducedMotion();
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const fine = window.matchMedia("(pointer: fine)").matches;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!fine || reduced) return;
+    let frame = 0;
+    let px = 0;
+    let py = 0;
+    const onMove = (event: PointerEvent) => {
+      const box = el.getBoundingClientRect();
+      px = ((event.clientX - box.left) / box.width - 0.5) * 2;
+      py = ((event.clientY - box.top) / box.height - 0.5) * 2;
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        el.style.setProperty("--px", px.toFixed(3));
+        el.style.setProperty("--py", py.toFixed(3));
+        frame = 0;
+      });
+    };
+    const onLeave = () => {
+      el.style.setProperty("--px", "0");
+      el.style.setProperty("--py", "0");
+    };
+    el.addEventListener("pointermove", onMove);
+    el.addEventListener("pointerleave", onLeave);
+    return () => {
+      el.removeEventListener("pointermove", onMove);
+      el.removeEventListener("pointerleave", onLeave);
+      if (frame) cancelAnimationFrame(frame);
+    };
+  }, []);
+  const reveal = reduce ? false : { opacity: 0, filter: "blur(10px)" };
+  return (
+    <section className="about-stage" id="about" ref={ref} aria-labelledby="about-title">
+      <div className="about-space">
+        <div className="about-figures" aria-hidden="true">
+          <p className="about-numeral">{fa ? "۷" : "7"}</p>
+          <i className="about-beam" />
+          {volumes[lang].map((item, index) => (
+            <motion.article
+              key={item.depth}
+              className={`about-slab ${item.depth}`}
+              initial={reveal}
+              whileInView={{ opacity: 1, filter: "blur(0px)" }}
+              viewport={{ once: true, amount: 0.45 }}
+              transition={{ duration: 0.8, delay: index * 0.12, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <strong>{item.value}</strong>
+              <span>{item.label}</span>
+            </motion.article>
+          ))}
+        </div>
+        <div className="about-copy">
+          <motion.h2
+            id="about-title"
+            className="about-title"
+            initial={reduce ? false : { clipPath: "inset(0 0 100% 0)", opacity: 0, filter: "blur(8px)" }}
+            whileInView={{ clipPath: "inset(0 0 0% 0)", opacity: 1, filter: "blur(0px)" }}
+            viewport={{ once: true, amount: 0.6 }}
+            transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+          >
+            {fa ? "درباره من" : "About me"}
+          </motion.h2>
+          <RevealLine text={story[lang]} />
+          <MagneticLink to="/contact">{fa ? "ارتباط با من" : "Contact me"}</MagneticLink>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function MagneticLink({ to, children }: { to: string; children: ReactNode }) {
+  const ref = useRef<HTMLAnchorElement>(null);
+  const reduce = useReducedMotion();
+  const onMove = (event: React.PointerEvent<HTMLAnchorElement>) => {
+    const link = ref.current;
+    if (!link || reduce) return;
+    const box = link.getBoundingClientRect();
+    const x = (event.clientX - (box.left + box.width / 2)) * 0.28;
+    const y = (event.clientY - (box.top + box.height / 2)) * 0.4;
+    link.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+  };
+  const onLeave = () => {
+    if (ref.current) ref.current.style.transform = "";
+  };
+  return (
+    <Link className="about-cta" to={to} ref={ref} onPointerMove={onMove} onPointerLeave={onLeave}>
+      {children}
+    </Link>
+  );
+}
+
 function RevealLine({ text }: { text: string }) {
   const ref = useRef<HTMLParagraphElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.8", "end 0.2"] });
-  const persian = /[\u0600-\u06FF]/.test(text);
-  const parts = persian ? text.split(/(\s+)/) : [...text];
+  const parts = text.split(/(\s+)/);
   return (
     <p className="reveal" ref={ref}>
       {parts.map((part, index) => (
